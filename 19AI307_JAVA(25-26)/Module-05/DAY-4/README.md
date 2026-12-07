@@ -22,14 +22,15 @@ To write a Java program to demonstrate **setting and displaying thread prioritie
 
 
 ## PROGRAM:
-
-```java
+```
+java
 /*
 Program to implement Thread Priority using Java
 Developed by: POOJA U
 RegisterNumber: 212225230209
 */
-
+```
+```
 import java.util.Scanner;
 
 public class Main {
