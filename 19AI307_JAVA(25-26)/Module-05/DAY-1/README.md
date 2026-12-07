@@ -51,21 +51,15 @@ public class Main{
         System.out.println("You entered: " + input);
     }
 }
-
+```
 Compile the program using
-
 ```
 javac Main.java
 ```
-
 Run the program using
-
 ```
 java Main
 ```
-
----
-
 ## OUTPUT:
 
 ```
