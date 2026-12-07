@@ -1,94 +1,146 @@
-# Ex.No:5(C) FILE HANDLING USING JAVA
+# Ex.No:5(B) SERIALIZATION AND DESERIALIZATION
 
 ## QUESTION:
-Write a Java program to perform **file handling operations** and count the number of words in a file.
+Write a Java program to demonstrate **Serialization and Deserialization** of objects.
 
 
 ## AIM:
-To write a Java program to demonstrate **file handling using FileWriter and BufferedReader** and count the number of words in a file.
-
+To write a Java program to demonstrate **object serialization and deserialization using ObjectOutputStream and ObjectInputStream**.
 
 ## ALGORITHM :
 1. Start the program.  
 2. Import the necessary packages `java.io` and `java.util`.  
-3. Create a class `Main`.  
-4. Inside the `main()` method create a `Scanner` object.  
-5. Read a string input from the user.  
-6. Create a `FileWriter` object and write the input into a file (`sample.txt`).  
-7. Close the file after writing.  
-8. Open the file using `FileReader` and wrap it with `BufferedReader`.  
-9. Initialize a variable `count` to 0.  
-10. Read the file line by line using `readLine()`.  
-11. Split each line into words using `split(" ")`.  
-12. Count the number of words and store in `count`.  
-13. Close the file after reading.  
-14. Display the total number of words.  
-15. Stop the program.
+3. Create a class `Student` that implements `Serializable`.  
+4. Declare variables `id`, `name`, and `marks`.  
+5. Create a constructor to initialize values.  
+6. Override `toString()` method to display student details.  
+7. Create a method `serializeStudents()` to write objects into a file.  
+8. Use `ObjectOutputStream` with `FileOutputStream`.  
+9. Create a method `deserializeStudents()` to read objects from a file.  
+10. Use `ObjectInputStream` with `FileInputStream`.  
+11. In the main method, read student details from the user.  
+12. Store student objects in a list.  
+13. Serialize the list into a file.  
+14. Deserialize the list from the file.  
+15. Display the deserialized student details.  
+16. Stop the program.
 
 
 ## PROGRAM:
 
 ```java
 /*
-Program to implement File Handling using Java
+Program to implement Serialization and Deserialization using Java
 Developed by: POOJA U
-RegisterNumber: 212225230209
+Register Number: 212225230209
 */
 
 import java.io.*;
-import java.util.Scanner;
+import java.util.*;
 
-public class Main{
-    public static void main(String[] args) throws Exception{
+// Student class must implement Serializable
+class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-        Scanner sc = new Scanner(System.in);
+    private int id;
+    private String name;
+    private double marks;
 
-        String text = sc.nextLine();
-        
-        FileWriter fw = new FileWriter("sample.txt");
-        fw.write(text);
-        fw.close();
-        
-        BufferedReader br = new BufferedReader(new FileReader("sample.txt"));
+    public Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
 
-        int count = 0;
-        
-        while((text = br.readLine()) != null){
-            String[] words = text.split(" ");
-            count += words.length;
+    @Override
+    public String toString() {
+        return "Student{id=" + id + ", name='" + name + "', marks=" + marks + "}";
+    }
+}
+
+public class StudentSerializationUserInput {
+
+    // Serialize list of students
+    public static void serializeStudents(List<Student> students, String fileName) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileName))) {
+            oos.writeObject(students);
+            System.out.println("Students serialized successfully into: " + fileName);
+        } catch (IOException e) {
+            System.out.println("Error during serialization: " + e.getMessage());
         }
-        
-        br.close();
-        
-        System.out.println("Number of words in the file: " + count);
+    }
+
+    // Deserialize list of students
+    @SuppressWarnings("unchecked")
+    public static List<Student> deserializeStudents(String fileName) {
+        List<Student> students = null;
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fileName))) {
+            students = (List<Student>) ois.readObject();
+            System.out.println("Students deserialized successfully from: " + fileName);
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Error during deserialization: " + e.getMessage());
+        }
+        return students;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        List<Student> students = new ArrayList<>();
+
+        int n = scanner.nextInt();
+        scanner.nextLine();
+
+        for(int i = 0; i < n; i++){
+            int id = scanner.nextInt();
+            String name = scanner.next();
+            double marks = scanner.nextDouble();
+
+            students.add(new Student(id, name, marks));
+        }
+
+        String fileName = "students.dat";
+
+        serializeStudents(students, fileName);
+
+        List<Student> deserializedStudents = deserializeStudents(fileName);
+
+        if (deserializedStudents != null) {
+            System.out.println("\nDeserialized Students:");
+            for (Student s : deserializedStudents) {
+                System.out.println(s);
+            }
+        }
+
+        scanner.close();
     }
 }
 ```
 
+---
 
 ## SOURCE CODE:
 
 Compile the program using
 
 ```
-javac Main.java
+javac StudentSerializationUserInput.java
 ```
 
 Run the program using
 
 ```
-java Main
+java StudentSerializationUserInput
 ```
 
 ---
 
 ## OUTPUT:
 
-<img width="947" height="229" alt="image" src="https://github.com/user-attachments/assets/0d385bd9-50d5-495d-8614-7cc7159f88c1" />
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/f4b54655-e9b3-468b-94bc-da48f74fdd65" />
 
 
 ---
 
 ## RESULT:
 
-Thus, the Java program to demonstrate **file handling and word count using FileWriter and BufferedReader** was executed successfully and the output was verified.
+Thus, the Java program to demonstrate **Serialization and Deserialization** was executed successfully and the output was verified.
