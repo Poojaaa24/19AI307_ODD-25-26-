@@ -32,6 +32,12 @@ Developed by: POOJA U
 RegisterNumber: 212225230209
 */
 
+```
+
+
+## SOURCE CODE:
+
+```
 import java.io.*;
 
 public class Main{
@@ -45,10 +51,6 @@ public class Main{
         System.out.println("You entered: " + input);
     }
 }
-```
-
-
-## SOURCE CODE:
 
 Compile the program using
 
